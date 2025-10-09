@@ -5,7 +5,7 @@ class Activity {
   final String activityType;
   final double distance;
   final String duration;
-  final double averagePace;
+  final String averagePace;
   final int calories;
   final DateTime endTime;
   final DateTime createdAt;
@@ -44,7 +44,7 @@ class Activity {
       activityType: activityType['name'] ?? 'N/A',
       distance: double.tryParse(json['distance']?.toString() ?? '0.0') ?? 0.0,
       duration: json['duration'] ?? "00:00:00",
-      averagePace: double.tryParse(json['averagePace']?.toString() ?? '0.0') ?? 0.0,
+      averagePace: json['averagePace'],
       calories: json['calories'] ?? 0,
       endTime: DateTime.tryParse(json['endTime'] ?? '') ?? DateTime.now(),
       createdAt: DateTime.tryParse(json['createdAt'] ?? '') ?? DateTime.now(),

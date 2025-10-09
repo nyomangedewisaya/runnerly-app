@@ -13,7 +13,7 @@ class Challenge {
   final int? rewardPoints;
   final String? badgeUrl;
   final bool isParticipating;
-  final double? userProgress;
+  final num? userProgress; 
   final double? userProgressPercentage;
   final int? userRank;
   final int daysRemaining;
@@ -29,7 +29,7 @@ class Challenge {
     this.description,
     required this.challengeType,
     required this.difficulty,
-    required this.targetValue,
+    required this.targetValue, 
     required this.unit,
     required this.startDate,
     required this.endDate,
@@ -50,30 +50,46 @@ class Challenge {
   });
 
   factory Challenge.fromJson(Map<String, dynamic> json) {
+    int? safeIntParse(dynamic value) {
+      if (value == null) return null;
+      return int.tryParse(value.toString());
+    }
+
+    double? safeDoubleParse(dynamic value) {
+      if (value == null) return null;
+      return double.tryParse(value.toString());
+    }
+    
+    num? safeNumParse(dynamic value) {
+      if (value == null) return null;
+      return num.tryParse(value.toString());
+    }
+
     return Challenge(
-      id: json['id'],
-      title: json['title'],
+      id: safeIntParse(json['id']) ?? 0,
+      title: json['title'] ?? 'Untitled Challenge',
       description: json['description'],
-      challengeType: json['challengeType'],
-      difficulty: json['difficulty'],
-      targetValue: json['targetValue'],
-      unit: json['unit'],
-      startDate: DateTime.parse(json['startDate']),
-      endDate: DateTime.parse(json['endDate']),
-      maxParticipants: json['maxParticipants'],
-      currentParticipants: json['currentParticipants'],
-      rewardPoints: json['rewardPoints'],
+      challengeType: json['challengeType'] ?? 'N/A',
+      difficulty: json['difficulty'] ?? 'Medium',
+      targetValue: safeNumParse(json['targetValue']) ?? 0,
+      unit: json['unit'] ?? '',
+      startDate: DateTime.tryParse(json['startDate'] ?? '') ?? DateTime.now(),
+      endDate: DateTime.tryParse(json['endDate'] ?? '') ?? DateTime.now(),
+      maxParticipants: safeIntParse(json['maxParticipants']),
+      currentParticipants: safeIntParse(json['currentParticipants']) ?? 0,
+      rewardPoints: safeIntParse(json['rewardPoints']),
       badgeUrl: json['badgeUrl'],
-      isParticipating: json['isParticipating'],
-      userProgress: (json['userProgress'] as num?)?.toDouble(),
-      userProgressPercentage: (json['userProgressPercentage'] as num?)?.toDouble(),
-      userRank: json['userRank'],
-      daysRemaining: json['daysRemaining'],
-      createdByUsername: json['createdByUsername'],
-      isPublic: json['isPublic'],
-      isActive: json['isActive'],
-      createdByUserId: json['createdByUserId'],
-      createdAt: DateTime.parse(json['createdAt']),
+      isParticipating: json['isParticipating'] ?? false,
+      userProgress: safeNumParse(json['userProgress']), 
+      userProgressPercentage: safeDoubleParse(json['userProgressPercentage']),
+      userRank: safeIntParse(json['userRank']),
+      daysRemaining: safeIntParse(json['daysRemaining']) ?? 0,
+      createdByUsername: json['createdByUsername'] ?? 'Unknown',
+      isPublic: json['isPublic'] ?? true,
+      isActive: json['isActive'] ?? false,
+      createdByUserId: safeIntParse(json['createdByUserId']) ?? 0,
+      createdAt: DateTime.tryParse(json['createdAt'] ?? '') ?? DateTime.now(),
     );
   }
 }
+

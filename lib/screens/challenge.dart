@@ -103,8 +103,7 @@ class _ChallengeCard extends StatelessWidget {
           ElevatedButton(
             onPressed: () => controller.goToLeaderboard(challenge.id),
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.transparent,
-              shadowColor: Colors.transparent,
+              backgroundColor: Constructor.runnerDarkGray,
               side: const BorderSide(color: Constructor.runnerLightGray, width: 1),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),

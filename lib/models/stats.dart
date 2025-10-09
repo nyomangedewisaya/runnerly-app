@@ -5,6 +5,7 @@ class UserStats {
   final double totalDistance;
   final String totalDuration;
   final double averagePace;
+  final String averagePaceString;
   final int totalCalories;
   final double thisWeekDistance;
   final double thisMonthDistance;
@@ -16,6 +17,7 @@ class UserStats {
     required this.totalDistance,
     required this.totalDuration,
     required this.averagePace,
+    required this.averagePaceString,
     required this.totalCalories,
     required this.thisWeekDistance,
     required this.thisMonthDistance,
@@ -38,6 +40,7 @@ class UserStats {
       totalDistance: double.tryParse(json['totalDistance']?.toString() ?? '0.0') ?? 0.0,
       totalDuration: json['totalDuration'] ?? "00:00:00",
       averagePace: double.tryParse(json['averagePace']?.toString() ?? '0.0') ?? 0.0,
+      averagePaceString: json['averagePace']?.toString() ?? '00:00',
       totalCalories: json['totalCalories'] ?? 0,
       thisWeekDistance: double.tryParse(json['thisWeekDistance']?.toString() ?? '0.0') ?? 0.0,
       thisMonthDistance: double.tryParse(json['thisMonthDistance']?.toString() ?? '0.0') ?? 0.0,

@@ -3,13 +3,11 @@ import 'package:get/get.dart';
 import 'package:runnerly_app/constructor.dart';
 import 'package:runnerly_app/controllers/login.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends GetView<LoginController> {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final LoginController controller = Get.put(LoginController());
-
     return Scaffold(
       backgroundColor: Constructor.runnerDarkBlue,
       body: SafeArea(
@@ -19,10 +17,8 @@ class LoginScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: 80),
-              Image.asset(
-                'assets/images/logo-name-horiz.jpeg',
-              ),
+              const SizedBox(height: 80),
+              Image.asset('assets/images/logo-name-horiz.jpeg'),
               const SizedBox(height: 64),
               const Text(
                 'Login',
@@ -134,4 +130,3 @@ class LoginScreen extends StatelessWidget {
     );
   }
 }
-

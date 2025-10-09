@@ -6,7 +6,6 @@ class AuthService {
   final ApiService _apiService = ApiService();
   final StorageService _storageService = StorageService();
 
-  // Login
   Future<bool> login(String email, String password) async {
     try {
       final response = await _apiService.post('/auth/login', {
@@ -34,13 +33,12 @@ class AuthService {
     }
   }
 
-  // Register
   Future<bool> register({
     required String username,
     required String email,
     required String password,
     required String fullName,
-    int? age,
+    required int age,
   }) async {
     try {
       final response = await _apiService.post('/auth/register', {
@@ -50,6 +48,9 @@ class AuthService {
         'fullName': fullName,
         'age': age,
       });
+
+      print('Response status: ${response.statusCode}');
+      print('Response body: ${response.body}');
 
       if (response.statusCode == 201) {
         print('Registrasi berhasil!');
@@ -64,10 +65,8 @@ class AuthService {
     }
   }
 
-  // Method for Logout
   Future<void> logout() async {
     await _storageService.clearSession();
     print('Sesi telah dihapus.');
-    // Di sini Anda akan menavigasikan pengguna kembali ke halaman login.
   }
 }

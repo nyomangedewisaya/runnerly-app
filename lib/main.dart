@@ -1,9 +1,10 @@
-// lib/main.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:runnerly_app/constructor.dart';
+import 'package:runnerly_app/controllers/login.dart';
 import 'package:runnerly_app/screens/challenge.dart';
 import 'package:runnerly_app/screens/home.dart';
+import 'package:runnerly_app/screens/leaderboard.dart';
 import 'package:runnerly_app/screens/log_run.dart';
 import 'package:runnerly_app/screens/login.dart';
 import 'package:runnerly_app/screens/my_runs.dart';
@@ -42,7 +43,9 @@ class MyApp extends StatelessWidget {
         GetPage(
           name: '/login',
           page: () => const LoginScreen(),
-          transition: Transition.fadeIn,
+          binding: BindingsBuilder(() {
+            Get.put(LoginController());
+          }),
         ),
         GetPage(
           name: '/register',
@@ -67,6 +70,11 @@ class MyApp extends StatelessWidget {
         GetPage(
           name: '/challenges', 
           page: () => const ChallengesScreen(),
+          transition: Transition.rightToLeft
+        ),
+        GetPage(
+          name: '/leaderboard', 
+          page: () => const LeaderboardScreen(),
           transition: Transition.rightToLeft
         ),
       ],

@@ -17,10 +17,10 @@ class SplashController extends GetxController {
 
     await Future.delayed(const Duration(seconds: 3));
 
-    final token = await _storageService.getToken();
     final userId = await _storageService.getUserId();
+    final token = await _storageService.getToken();
 
-    if (token != null && userId != null) {
+    if (userId != null && token != null) {
       Get.offAllNamed('/home', arguments: userId);
     } else {
       Get.offAllNamed('/login');

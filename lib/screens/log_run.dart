@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:runnerly_app/constructor.dart';
@@ -17,7 +18,7 @@ class LogRunScreen extends StatelessWidget {
         backgroundColor: Constructor.runnerDarkBlue,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.keyboard_arrow_left, color: Constructor.runnerWhite),
+          icon: const Icon(Icons.arrow_back, color: Constructor.runnerWhite),
           onPressed: () => Get.back(),
         ),
         title: const Text(
@@ -46,18 +47,10 @@ class LogRunScreen extends StatelessWidget {
               suffixText: 'km',
             ),
             const SizedBox(height: 24),
-            _buildTappableField(
-              label: 'Duration',
-              child: Obx(() {
-                final duration = controller.selectedDuration.value;
-                final formatted =
-                    '${duration.hour.toString().padLeft(2, '0')}:${duration.minute.toString().padLeft(2, '0')}:00';
-                return Text(
-                  formatted,
-                  style: const TextStyle(color: Constructor.runnerWhite, fontSize: 18),
-                );
-              }),
-              onTap: () => controller.pickDuration(context),
+            _buildDurationInput(
+              hourController: controller.hourController,
+              minuteController: controller.minuteController,
+              secondController: controller.secondController,
             ),
             const SizedBox(height: 48),
             Obx(() => SizedBox(
@@ -106,7 +99,7 @@ class LogRunScreen extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(color: Constructor.runnerLightGray, fontSize: 16),
+          style: const TextStyle(color: Constructor.runnerWhite, fontSize: 16),
         ),
         const SizedBox(height: 8),
         GestureDetector(
@@ -135,7 +128,7 @@ class LogRunScreen extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(color: Constructor.runnerLightGray, fontSize: 16),
+          style: const TextStyle(color: Constructor.runnerWhite, fontSize: 16),
         ),
         const SizedBox(height: 8),
         TextField(
@@ -154,7 +147,7 @@ class LogRunScreen extends StatelessWidget {
             ),
             suffixText: suffixText,
             suffixStyle: const TextStyle(
-              color: Constructor.runnerWhite,
+              color: Constructor.runnerLightGray,
               fontSize: 24,
             ),
           ),
@@ -162,4 +155,89 @@ class LogRunScreen extends StatelessWidget {
       ],
     );
   }
+
+  Widget _buildDurationInput({
+    required TextEditingController hourController,
+    required TextEditingController minuteController,
+    required TextEditingController secondController,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Duration',
+          style: TextStyle(color: Constructor.runnerWhite, fontSize: 16),
+        ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          decoration: BoxDecoration(
+            color: Constructor.runnerDarkGray,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _DurationTextField(controller: hourController, hint: 'HH'),
+              const _DurationSeparator(),
+              _DurationTextField(controller: minuteController, hint: 'MM'),
+              const _DurationSeparator(),
+              _DurationTextField(controller: secondController, hint: 'SS'),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
+
+class _DurationTextField extends StatelessWidget {
+  final TextEditingController controller;
+  final String hint;
+  const _DurationTextField({required this.controller, required this.hint});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 60,
+      child: TextField(
+        controller: controller,
+        textAlign: TextAlign.center,
+        style: const TextStyle(
+          color: Constructor.runnerWhite,
+          fontSize: 36,
+          fontWeight: FontWeight.bold,
+        ),
+        keyboardType: TextInputType.number,
+        inputFormatters: [
+          FilteringTextInputFormatter.digitsOnly,
+          LengthLimitingTextInputFormatter(2),
+        ],
+        decoration: InputDecoration(
+          border: InputBorder.none,
+          hintText: hint,
+          hintStyle: TextStyle(
+            color: Constructor.runnerLightGray.withValues(alpha: 0.3),
+            fontSize: 36,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DurationSeparator extends StatelessWidget {
+  const _DurationSeparator();
+  @override
+  Widget build(BuildContext context) {
+    return const Text(
+      ':',
+      style: TextStyle(
+        color: Constructor.runnerWhite,
+        fontSize: 36,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+  }
+}
+

@@ -33,10 +33,17 @@ class RegisterController extends GetxController {
         passwordController.text.isEmpty) {
       Get.snackbar(
         'Error',
-        'Name, email, age, and password cannot be empty.',
+        'All fields must be filled.',
         backgroundColor: Colors.red,
         colorText: Colors.white,
       );
+      return;
+    }
+
+    final age = int.tryParse(ageController.text.trim());
+    if (age == null) {
+      Get.snackbar('Invalid Input', 'Please enter a valid age.',
+          backgroundColor: Colors.red, colorText: Colors.white);
       return;
     }
 
@@ -47,7 +54,7 @@ class RegisterController extends GetxController {
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
         fullName: nameController.text.trim(),
-        age: int.tryParse(ageController.text.trim()),
+        age: age, 
       );
 
       if (success) {
@@ -56,8 +63,11 @@ class RegisterController extends GetxController {
           'Registration successful! Please log in.',
           backgroundColor: Colors.green,
           colorText: Colors.white,
+          duration: const Duration(seconds: 2),
         );
-        Get.back();
+
+        await Future.delayed(const Duration(seconds: 2));
+        Get.offNamed('/login');
       } else {
         Get.snackbar(
           'Registration Failed',

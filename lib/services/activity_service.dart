@@ -61,12 +61,14 @@ class ActivityService {
     required int userId,
     required DateTime date,
     required double distance,
-    required TimeOfDay duration,
+    required int hours,
+    required int minutes,
+    required int seconds,
   }) async {
     try {
       final String formattedDate = DateFormat('yyyy-MM-dd').format(date);
       final String formattedDuration =
-          '${duration.hour.toString().padLeft(2, '0')}:${duration.minute.toString().padLeft(2, '0')}:00';
+          '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
 
       final body = {
         'userId': userId,

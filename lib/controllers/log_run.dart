@@ -6,16 +6,19 @@ import 'package:runnerly_app/services/storage_service.dart';
 class LogRunController extends GetxController {
   final ActivityService _activityService = ActivityService();
   final StorageService _storageService = StorageService();
-
   final Rx<DateTime> selectedDate = DateTime.now().obs;
-  final Rx<TimeOfDay> selectedDuration = const TimeOfDay(hour: 0, minute: 0).obs;
   final distanceController = TextEditingController();
-
+  final hourController = TextEditingController(text: '00');
+  final minuteController = TextEditingController(text: '00');
+  final secondController = TextEditingController(text: '00');
   final RxBool isLoading = false.obs;
 
   @override
   void onClose() {
     distanceController.dispose();
+    hourController.dispose();
+    minuteController.dispose();
+    secondController.dispose();
     super.onClose();
   }
 
@@ -31,20 +34,26 @@ class LogRunController extends GetxController {
     }
   }
 
-  Future<void> pickDuration(BuildContext context) async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: selectedDuration.value,
-    );
-    if (picked != null && picked != selectedDuration.value) {
-      selectedDuration.value = picked;
-    }
-  }
-
   Future<void> saveRun() async {
     final distance = double.tryParse(distanceController.text);
     if (distance == null || distance <= 0) {
       Get.snackbar('Invalid Input', 'Please enter a valid distance.',
+          backgroundColor: Colors.red, colorText: Colors.white);
+      return;
+    }
+
+    final hours = int.tryParse(hourController.text) ?? 0;
+    final minutes = int.tryParse(minuteController.text) ?? 0;
+    final seconds = int.tryParse(secondController.text) ?? 0;
+
+    if (minutes > 59 || seconds > 59) {
+      Get.snackbar('Invalid input', 'Minute and second can not other than 59.',
+          backgroundColor: Colors.red, colorText: Colors.white);
+      return;
+    }
+    
+    if (hours == 0 && minutes == 0 && seconds == 0) {
+      Get.snackbar('Invalid input', 'Duration must be filled.',
           backgroundColor: Colors.red, colorText: Colors.white);
       return;
     }
@@ -62,12 +71,12 @@ class LogRunController extends GetxController {
         userId: userId,
         date: selectedDate.value,
         distance: distance,
-        duration: selectedDuration.value,
+        hours: int.tryParse(hourController.text) ?? 0,
+        minutes: int.tryParse(minuteController.text) ?? 0,
+        seconds: int.tryParse(secondController.text) ?? 0,
       );
 
       if (success) {
-        Get.snackbar('Success', 'Run logged successfully!',
-            backgroundColor: Colors.green, colorText: Colors.white);
         Get.back(result: true); 
       } else {
         Get.snackbar('Error', 'Failed to log run. Please try again.',
@@ -78,3 +87,4 @@ class LogRunController extends GetxController {
     }
   }
 }
+

@@ -1,4 +1,3 @@
-// lib/controllers/challenges_controller.dart
 import 'package:get/get.dart';
 import 'package:runnerly_app/models/challenge.dart';
 import 'package:runnerly_app/services/challenge.dart';

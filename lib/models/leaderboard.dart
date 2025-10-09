@@ -1,67 +1,59 @@
 class Leaderboard {
   final int challengeId;
   final String challengeTitle;
-  final String? description;
-  final String challengeType;
-  final num targetValue;
-  final String unit;
-  final DateTime startDate;
-  final DateTime endDate;
   final int totalParticipants;
-  final List<LeaderboardParticipant> participants;
+  final List<Participant> participants;
+  final String? description;
+  final num? targetValue;
+  final String? unit;
 
   Leaderboard({
     required this.challengeId,
     required this.challengeTitle,
-    this.description,
-    required this.challengeType,
-    required this.targetValue,
-    required this.unit,
-    required this.startDate,
-    required this.endDate,
     required this.totalParticipants,
     required this.participants,
+    this.description,
+    this.targetValue,
+    this.unit,
   });
 
   factory Leaderboard.fromJson(Map<String, dynamic> json) {
-    var participantList = json['participants'] as List;
-    List<LeaderboardParticipant> participants =
-        participantList.map((i) => LeaderboardParticipant.fromJson(i)).toList();
+    var participantsList = json['participants'] as List? ?? [];
+    List<Participant> participants =
+        participantsList.map((i) => Participant.fromJson(i)).toList();
 
     return Leaderboard(
-      challengeId: json['challengeId'],
-      challengeTitle: json['challengeTitle'],
-      description: json['description'],
-      challengeType: json['challengeType'],
-      targetValue: json['targetValue'],
-      unit: json['unit'],
-      startDate: DateTime.parse(json['startDate']),
-      endDate: DateTime.parse(json['endDate']),
-      totalParticipants: json['totalParticipants'],
+      challengeId: json['challengeId'] ?? 0,
+      challengeTitle: json['challengeTitle'] ?? 'Leaderboard',
+      totalParticipants: json['totalParticipants'] ?? 0,
       participants: participants,
+      description: json['description'],
+      targetValue: num.tryParse(json['targetValue']?.toString() ?? '0'),
+      unit: json['unit'],
     );
   }
 }
 
-class LeaderboardParticipant {
+class Participant {
   final int rank;
   final String username;
   final String? profilePictureUrl;
   final double progress;
 
-  LeaderboardParticipant({
+  Participant({
     required this.rank,
     required this.username,
     this.profilePictureUrl,
     required this.progress,
   });
 
-  factory LeaderboardParticipant.fromJson(Map<String, dynamic> json) {
-    return LeaderboardParticipant(
-      rank: json['rank'],
-      username: json['username'],
+  factory Participant.fromJson(Map<String, dynamic> json) {
+    return Participant(
+      rank: json['rank'] ?? 0,
+      username: json['username'] ?? 'Unknown User',
       profilePictureUrl: json['profilePictureUrl'],
-      progress: (json['progress'] as num).toDouble(),
+      progress: double.tryParse(json['progress']?.toString() ?? '0.0') ?? 0.0,
     );
   }
 }
+

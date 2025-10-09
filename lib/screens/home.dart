@@ -37,9 +37,13 @@ class HomeScreen extends StatelessWidget {
                 child: CircularProgressIndicator(color: Constructor.runnerOrange));
           }
           if (controller.stats.value == null) {
-            return const Center(
-                child: Text('Could not load data.',
-                    style: TextStyle(color: Constructor.runnerWhite)));
+            return Column(
+              children: [
+                _buildHeader(controller),
+                Text('Could not load data.',
+                    style: TextStyle(color: Constructor.runnerWhite)),
+              ],
+            );
           }
 
           final stats = controller.stats.value!;
@@ -89,11 +93,11 @@ class HomeScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Image.asset(
-          'assets/images/logo-name-horiz.jpeg', // Logo baru
+          'assets/images/logo-name-horiz.jpeg', 
           height: 35,
         ),
         IconButton(
-          onPressed: controller.logout,
+          onPressed: controller.showLogoutConfirmation,
           icon: const Icon(Icons.logout, color: Constructor.runnerWhite),
         ),
       ],
@@ -135,7 +139,7 @@ class HomeScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold)),
             ],
           ),
-          Divider(color: Constructor.runnerDarkGray,),
+          Divider(color: Constructor.runnerLightGray,),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -146,7 +150,7 @@ class HomeScreen extends StatelessWidget {
                 fontSize: 22,
                 fontWeight: FontWeight.w500)),
               Text(
-                '${stats.averagePace}/km',
+                '${stats.averagePaceString}/ km',
                 style: const TextStyle(
                 color: Constructor.runnerWhite,
                 fontSize: 22,
@@ -241,8 +245,10 @@ class HomeScreen extends StatelessWidget {
                     label: 'TIME',
                   ),
                   _StatItem(
-                    value: '${activity.averagePace} /km',
-                    label: 'AVG. PACE', 
+                    value: activity.averagePace.isNotEmpty
+                        ? '${activity.averagePace} /km'
+                        : '00:00 /km',
+                    label: 'AVG. PACE',
                   ),
                 ],
               ),
